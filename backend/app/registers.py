@@ -1,0 +1,47 @@
+from enum import IntEnum
+
+
+class Register(IntEnum):
+    # Alarms
+    ALARM_WORD_1 = 101
+    ALARM_WORD_2 = 102
+
+    # Battery
+    BATTERY_TEMPERATURE = 182
+    BATTERY_VOLTAGE = 183
+    BATTERY_SOC = 184
+    BATTERY_POWER = 190
+    BATTERY_CURRENT = 191
+
+    # Solar
+    PV1_POWER = 186
+    PV2_POWER = 187
+
+    # Faults
+    FAULT_WORD_1 = 103
+    FAULT_WORD_2 = 104
+    FAULT_WORD_3 = 105
+    FAULT_WORD_4 = 106
+
+    # Grid
+    GRID_VOLTAGE = 150
+    GRID_POWER = 169
+    GRID_FREQUENCY = 79
+    GRID_RELAY = 194
+    EXTERNAL_CT_POWER = 172
+
+    # Load
+    LOAD_POWER = 178
+
+    # Inverter
+    INVERTER_STATUS = 59
+    DC_TEMPERATURE = 90
+    AC_TEMPERATURE = 91
+
+    # Daily energy
+    BATTERY_DAILY_CHARGE = 70
+    BATTERY_DAILY_DISCHARGE = 71
+    SOLAR_DAILY_ENERGY = 108
+    LOAD_DAILY_ENERGY = 84
+    GRID_DAILY_IMPORT = 76
+    GRID_DAILY_EXPORT = 77
