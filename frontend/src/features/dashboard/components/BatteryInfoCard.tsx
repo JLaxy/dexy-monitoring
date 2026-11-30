@@ -1,5 +1,6 @@
 import { Card, Text } from "@mantine/core";
 import { BatteryDomain } from "../../solar/domain/battery.domain";
+import { InfoEntry } from "./InfoEntry";
 
 export default function BatteryInfoCard() {
   const batterySOc = 78;
@@ -7,8 +8,8 @@ export default function BatteryInfoCard() {
 
   return (
     <Card withBorder>
-      <div className="flex items-center">
-        <BatteryIcon size="7rem" color={batteryColor} />
+      <div className="flex items-center gap-4">
+        <BatteryIcon width="7rem" height="6rem" color={batteryColor} viewBox="2 5 20 14" />
         <div>
           <Text fw={600} size="3xl">
             {batterySOc}%
@@ -30,18 +31,5 @@ export default function BatteryInfoCard() {
         <InfoEntry label="Temperature" value="15W" />
       </div>
     </Card>
-  );
-}
-
-interface IInfoEntry {
-  label: string;
-  value: string;
-}
-function InfoEntry({ label, value }: IInfoEntry) {
-  return (
-    <div className="flex flex-col flex-1">
-      <Text>{label}</Text>
-      <Text>{value}</Text>
-    </div>
   );
 }
