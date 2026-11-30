@@ -1,8 +1,17 @@
 import { Card, Text } from "@mantine/core";
 import { IconDeviceDesktopBolt } from "@tabler/icons-react";
 import { InfoEntry } from "./InfoEntry";
+import type { Telemetry } from "../../solar/domain/solar.domain";
+import { InverterDataFormatter } from "../../solar/utils/inverterDataFormatter.util";
 
-export default function InverterInfoCard() {
+export default function InverterInfoCard({ data }: { data: Telemetry | null }) {
+  const acHeatsinkTemp = InverterDataFormatter.formatTemperature(
+    data?.inverter.ac_temperature ?? 0,
+  );
+  const dcTransformerTemp = InverterDataFormatter.formatTemperature(
+    data?.inverter.dc_temperature ?? 0,
+  );
+
   return (
     <Card withBorder>
       <div className="flex gap-2 items-center">
@@ -16,12 +25,8 @@ export default function InverterInfoCard() {
       </div>
       <div className="mt-2 flex flex-col gap-2">
         <div className="flex items-center">
-          <InfoEntry label="AC Heatsink Temp" value="10W" />
-          <InfoEntry label="DC Transformer Temp" value="15W" />
-        </div>
-        <div className="flex items-center">
-          <InfoEntry label="Active Faults" value="10W" />
-          <InfoEntry label="Active Alarms" value="15W" />
+          <InfoEntry label="AC Heatsink Temp" value={acHeatsinkTemp} />
+          <InfoEntry label="DC Transformer Temp" value={dcTransformerTemp} />
         </div>
       </div>
     </Card>
