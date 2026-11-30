@@ -4,6 +4,7 @@ import {
   IconBattery2,
   IconBattery3,
   IconBattery4,
+  IconBatteryCharging,
   type TablerIcon,
 } from "@tabler/icons-react";
 import type { MantineColor } from "@mantine/core";
@@ -24,7 +25,9 @@ const BATTERY_CONFIG: BatteryConfig[] = [
 ];
 
 export const BatteryDomain = {
-  getConfig(percentage: number): BatteryConfig {
+  getConfig(percentage: number, isCharging?: boolean): BatteryConfig {
+    if (isCharging) return { color: "green", icon: IconBatteryCharging, label: "Charging", min: 0 };
+
     return (
       BATTERY_CONFIG.find((config) => percentage >= config.min) ??
       BATTERY_CONFIG[BATTERY_CONFIG.length - 1]
