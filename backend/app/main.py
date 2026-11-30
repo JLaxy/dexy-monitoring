@@ -31,6 +31,7 @@ async def lifespan(app: FastAPI):
 
 
 app = FastAPI(
+    root_path=settings.app_root_path,
     title="Deye Monitor API",
     version="1.0.0",
     lifespan=lifespan,

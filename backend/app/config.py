@@ -16,6 +16,7 @@ class Settings(BaseSettings):
     )
 
     app_port: int
+    app_root_path: str = ""
 
 
 settings = Settings()
