@@ -15,5 +15,7 @@ class Settings(BaseSettings):
         extra="ignore"
     )
 
+    app_port: int
+
 
 settings = Settings()

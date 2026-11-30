@@ -6,9 +6,12 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import StreamingResponse
+import uvicorn
 
 from app.poller import SolarPoller
 from app.schemas import SolarStatus
+
+from app.config import settings
 
 
 logging.basicConfig(level=logging.INFO)
@@ -30,7 +33,7 @@ async def lifespan(app: FastAPI):
 app = FastAPI(
     title="Deye Monitor API",
     version="1.0.0",
-    lifespan=lifespan
+    lifespan=lifespan,
 )
 
 
@@ -83,3 +86,10 @@ async def stream():
 @app.get("/health")
 async def health():
     return {"status": "ok"}
+
+if __name__ == "__main__":
+    uvicorn.run(
+        app,
+        host="0.0.0.0",
+        port=settings.app_port,
+    )
