@@ -1,0 +1,29 @@
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+
+    env_file:
+      - ./backend/.env
+
+    environment:
+      APP_ROOT_PATH: /api
+
+    restart: unless-stopped
+
+  nginx:
+    build:
+      context: .
+      dockerfile: nginx/Dockerfile
+
+    ports:
+      - "64104:80"
+
+    env_file:
+      - ./backend/.env
+
+    depends_on:
+      - backend
+
+    restart: unless-stopped
