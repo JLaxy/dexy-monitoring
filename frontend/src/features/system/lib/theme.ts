@@ -1,4 +1,4 @@
-import { createTheme } from "@mantine/core";
+import { createTheme, rem } from "@mantine/core";
 
 export const theme = createTheme({
   primaryColor: "dexy_green",
@@ -16,5 +16,14 @@ export const theme = createTheme({
       "#20582e",
       "#1b4827",
     ],
+  },
+  fontSizes: {
+    "2xs": rem(10),
+    "3xs": rem(8),
+
+    "2xl": rem(24),
+    "3xl": rem(30),
+    "4xl": rem(36),
+    "5xl": rem(48),
   },
 });
