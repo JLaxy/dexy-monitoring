@@ -168,7 +168,7 @@
 # Environment variables
 /frontend/**/.env
 /frontend/**/.env.*
-!/frontend/**/.env.example
+!/frontend/**/.env.template
 
 # Logs
 /frontend/logs/
