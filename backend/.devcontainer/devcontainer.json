@@ -1,0 +1,43 @@
+// For format details, see https://aka.ms/devcontainer.json. For config options, see the
+// README at: https://github.com/devcontainers/templates/tree/main/src/alpine
+{
+    "name": "deyeloggerbackend-devcontainer",
+    // Or use a Dockerfile or Docker Compose file. More info: https://containers.dev/guide/dockerfile
+    "image": "mcr.microsoft.com/devcontainers/base:bookworm",
+    "features": {
+        "ghcr.io/devcontainers/features/python:1": {},
+        "ghcr.io/devcontainer-community/devcontainer-features/lazygit:1": {}
+    },
+
+    // Features to add to the dev container. More info: https://containers.dev/features.
+    // "features": {},
+
+    // Use 'forwardPorts' to make a list of ports inside the container available locally.
+    // "forwardPorts": [],
+
+    // Use 'postCreateCommand' to run commands after the container is created.
+    // "postCreateCommand": "uname -a",
+
+    // Configure tool-specific properties.
+    "customizations": {
+        "vscode": {
+            "extensions": [
+                "fractalbrew.backticks",
+                "aaron-bond.better-comments",
+                "ms-vscode-remote.remote-containers",
+                "eamodio.gitlens",
+                "oderwat.indent-rainbow",
+                "PKief.material-icon-theme",
+                "zhuangtongfa.material-theme",
+                "esbenp.prettier-vscode",
+                "helixquar.randomeverything",
+                "mechatroner.rainbow-csv",
+                "Gruntfuggly.todo-tree",
+                "Gydunhn.vsc-essentials-core"
+            ]
+        }
+    }
+
+    // Uncomment to connect as root instead. More info: https://aka.ms/dev-containers-non-root.
+    // "remoteUser": "root"
+}
