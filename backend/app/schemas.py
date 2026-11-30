@@ -1,7 +1,7 @@
 from datetime import datetime
 from typing import Literal
 
-from pydantic import BaseModel
+from pydantic import BaseModel, computed_field
 
 
 class BatteryData(BaseModel):
@@ -60,6 +60,19 @@ class DailyEnergyData(BaseModel):
     battery_discharge: float
     grid_import: float
     grid_export: float
+
+    @computed_field
+    @property
+    def direct_solar_usage(self) -> float:
+        return round(
+            max(
+                0,
+                self.solar_generation
+                - self.battery_charge
+                - self.grid_export
+            ),
+            2,
+        )
 
 
 class Telemetry(BaseModel):
