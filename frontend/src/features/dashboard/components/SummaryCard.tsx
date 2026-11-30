@@ -1,13 +1,11 @@
 import { Card, Text } from "@mantine/core";
-import {
-  IconBattery3,
-  IconHomeBolt,
-  IconPlug,
-  IconSunHigh,
-  type ReactNode,
-} from "@tabler/icons-react";
+import { IconHomeBolt, IconPlug, IconSunHigh, type ReactNode } from "@tabler/icons-react";
+import { BatteryDomain } from "../../solar/domain/battery.domain";
 
 export default function SummaryCard() {
+  const batterySOc = 78;
+  const { icon: BatteryIcon, color: batteryColor } = BatteryDomain.getConfig(batterySOc);
+
   return (
     <Card withBorder styles={{ root: { flexDirection: "column", gap: 8 } }}>
       <div className="flex gap-2">
@@ -15,7 +13,11 @@ export default function SummaryCard() {
         <CardEntry icon={<IconHomeBolt />} title="Load Consumption" value="125W" />
       </div>
       <div className="flex gap-2">
-        <CardEntry icon={<IconBattery3 />} title="Battery SOC" value="28%" />
+        <CardEntry
+          icon={<BatteryIcon color={batteryColor} />}
+          title="Battery SOC"
+          value={`${String(batterySOc)}%`}
+        />
         <CardEntry icon={<IconPlug />} title="Grid Consumption" value="52W" />
       </div>
     </Card>
