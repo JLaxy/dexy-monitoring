@@ -111,7 +111,7 @@
 # Environments
 /backend/**/.env
 /backend/**/.env.*
-!/backend/**/.env.example
+!/backend/**/.env.template
 /backend/.venv/
 /backend/env/
 /backend/venv/
